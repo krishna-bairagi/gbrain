@@ -609,7 +609,7 @@ src/core/apple-contacts/enrich.ts#proposeEnrichment	promise_catch_empty	1	landed
 src/core/apple-contacts/enrich.ts#runAppleContactsEnrichment	promise_catch_empty	3	landed on master (#9950) after this guard was written; known debt, fix by a typed degraded marker
 src/core/apple-contacts/identity-match.ts#decidedDifferent	promise_catch_empty	1
 src/core/apple/contacts-client.ts#readAppleContactsToken	catch_empty	1
-src/core/atomic-write.ts#atomicWriteFileSync	catch_empty	2
+src/core/atomic-write.ts#atomicWriteFileSync	catch_empty	1
 src/core/audit/self-upgrade-audit.ts#readAllSelfUpgrades	catch_empty	1
 src/core/autopilot-heartbeat.ts#readAutopilotHeartbeat	catch_empty	1
 src/core/autopilot-heartbeat.ts#readDaemonStaleAfter	catch_empty	1
@@ -1039,7 +1039,6 @@ src/core/git/commit-ledger.ts#ledgerLocation	catch_empty	2
 src/core/git/commit-push.ts#publishHolder	catch_empty	1	landed on master (#10059) after this guard was written; known debt, fix by a typed degraded marker
 src/core/git/commit-push.ts#readCredentialRefusal	catch_empty	1
 src/core/git/commit-push.ts#readIntegrateConflict	catch_empty	1
-src/core/git/commit-push.ts#readPendingFile	catch_empty	1
 src/core/git/commit-push.ts#readPendingWriteThrough	catch_empty	1
 src/core/git/commit-push.ts#readQuarantine	catch_empty	1
 src/core/git/commit-push.ts#settlePending	catch_empty	1

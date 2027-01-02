@@ -199,15 +199,18 @@ export async function loadLinkableEntities(
 /** A name as it is compared (#13604): its letters and digits in any script. By a-z and 0-9 alone a Cyrillic name was empty and matched nobody, itself included, and a mixed one was its Latin part, which other names share. */
 function normalizeMatchKey(text: string): string {
   // Before NFKC, which would write ™ as the letters tm. An emoji can end with a mark nobody sees.
-  const plain = text.replace(/[\p{Variation_Selector}\p{Me}]/gu, '').replace(/[\p{S}\p{No}]/gu, ' ');
+  const plain = text.replace(/[\p{Variation_Selector}\p{Me}]/gu, '').replace(/[\p{S}\p{No}\u02b0-\u02ff]/gu, ' ');
   return plain.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
 }
 
+/** Scripts that, like Chinese and Japanese, have no spaces between words: a name in another script ends at their letters. */
+const UNSPACED = /[\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/u;
 const KATAKANA = /[\u30a0-\u30ff]/;
 
 /** Whether a phrase may end between these two characters: at a space or a sign, and in Chinese, Japanese and Korean text, which has no spaces, anywhere but inside a katakana word. */
 function wordEnds(inside: string, outside: string): boolean {
   if (!/[\p{L}\p{M}\p{N}]/u.test(outside)) return true;
+  if (UNSPACED.test(inside) !== UNSPACED.test(outside)) return true;
   return (hasCJK(inside) || hasCJK(outside)) && !(KATAKANA.test(inside) && KATAKANA.test(outside));
 }
 

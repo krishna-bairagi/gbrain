@@ -982,6 +982,7 @@ bootstrap --confirm
 repos --url
 sources --retry-failed
 files --yes
+git --full-tree
 rules --json
 sync --id
 migrate --images
